@@ -34,8 +34,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    # TODO: pasar a @v1 cuando npm-publish.yml salga en un release de shared-workflows.
-    uses: andes/shared-workflows/.github/workflows/npm-publish.yml@feat/npm-publish
+    uses: andes/shared-workflows/.github/workflows/npm-publish.yml@v1
     with:
       version: ${{ needs.release.outputs.version }}
       ref: ${{ needs.release.outputs.sha }}
@@ -49,8 +48,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    # TODO: pasar a @v1 cuando npm-publish.yml salga en un release de shared-workflows.
-    uses: andes/shared-workflows/.github/workflows/npm-publish.yml@feat/npm-publish
+    uses: andes/shared-workflows/.github/workflows/npm-publish.yml@v1
     with:
       ref: ${{ github.event.pull_request.head.sha }}
       prerelease_id: dev.${{ github.event.pull_request.number }}.${{ github.run_number }}
